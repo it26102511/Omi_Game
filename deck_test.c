@@ -1,4 +1,7 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
 struct card{
 	int rank;
 	int suit;
@@ -30,6 +33,21 @@ void createDeck(struct card deck[])
 	}
 }
 
+void shuffleDeck(struct card deck[])
+{
+	int i,j;
+	struct card temp;
+
+	for (i = 31; i>0; i--)
+	{
+		j = rand() % (i+1);
+
+		temp = deck[i];
+		deck[i] = deck[j];
+		deck[j] = temp;
+	}
+
+}
 
 void displayDeck(struct card deck[])
 {
@@ -42,8 +60,10 @@ void displayDeck(struct card deck[])
 int main()
 {
 	struct card deck[32];
+	srand(time(NULL));
         createDeck(deck);
-	printf("========== OMI CARD DECK ===========\n\n");
+	shuffleDeck(deck);	
+	printf("========== SHUFFLED OMI DECK ===========\n\n");
 	displayDeck(deck);
 	printf("Total number of crads: 32\n");
 
